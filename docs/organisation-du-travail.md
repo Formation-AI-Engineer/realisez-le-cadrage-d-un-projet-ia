@@ -1,0 +1,124 @@
+# Organisation du travail — Projet 9 (Cadrage d'un projet IA)
+
+## 1. Le principe directeur : le fond avant la forme
+
+Le livrable final est un .pptx, mais on ne travaille pas directement dans PowerPoint.
+Pour chaque volet :
+
+1. rédiger d'abord un **document de travail en markdown** dans `docs/` (les choix, les chiffres, les justifications) ;
+2. le **valider** ;
+3. seulement ensuite le transformer en **slides**.
+
+Cela évite de refaire la mise en forme à chaque changement d'avis, et les documents de
+travail serviront de notes pour répondre aux questions pendant les 10 minutes de
+discussion de la soutenance.
+
+## 2. La structure du dossier
+
+```
+Projet9/
+├── docs/                        # documents de travail (le fond)
+│   ├── comprehension-projet.md  # ✅ fait
+│   ├── organisation-du-travail.md
+│   ├── 01-cadrage-poc.md
+│   ├── 02-system-design.md
+│   ├── 03-timeline.md
+│   ├── 04-couts-roi.md
+│   └── 05-rgpd.md
+├── calculs/                     # hypothèses chiffrées : staffing, coûts Azure/LLM, ROI
+├── assets/                      # schéma System Design, graphique ROI, icônes
+└── livrables/                   # le .pptx final
+```
+
+## 3. L'ordre de travail (dicté par les dépendances)
+
+Chaque étape alimente la suivante, donc l'ordre n'est pas négociable :
+
+1. **Cadrage du POC** — le choix de l'approche ML conditionne tout le reste (architecture, profils, coûts). C'est aussi le volet le plus challengé en soutenance.
+2. **System Design** — découle de l'approche retenue ; chaque brique reçoit son équivalent Azure et ses responsables.
+3. **Timeline** — découle du System Design (qui construit quoi, dans quel ordre, à quel taux de staffing).
+4. **Coûts & ROI** — croise la timeline (coûts RH) et le System Design (coûts technos).
+5. **RGPD** — se plaque sur le System Design.
+6. **Assemblage du .pptx + répétition** — montage des slides et préparation de la soutenance.
+
+## 3 bis. Checklist détaillée par partie
+
+### Volet 1 — Cadrage du POC (`docs/01-cadrage-poc.md`)
+
+- [ ] Délimiter le périmètre du POC (fonctionnalité cœur uniquement, catégories de produits retenues à partir des chiffres du CA)
+- [ ] Identifier des datasets publics proches du besoin (type DeepFashion, etc.)
+- [ ] Formaliser 1 à 2 approches ML/IA : algorithme, données d'entrée, métrique d'évaluation, cible
+- [ ] Peser le pour et le contre de chaque approche (dont LLMs multimodaux)
+- [ ] Définir un critère de succès qui fait sens **métier**
+- [ ] Estimer la durée du POC et les profils nécessaires (techniques **et** métier)
+- [ ] Mini-contrôle : pas de « POC infini », périmètre réduit, durée rassurante pour le COMEX
+
+### Volet 2 — System Design (`docs/02-system-design.md`)
+
+- [ ] Lister toutes les briques techniques end-to-end (de la photo utilisateur à la donnée brute)
+- [ ] Décrire sommairement chaque brique et ses interactions
+- [ ] Associer un service **Azure** à chaque brique
+- [ ] Traiter le besoin d'affichage du vêtement sur la photo (modèles génératifs type Stable Diffusion)
+- [ ] Intégrer la scalabilité (400k utilisateurs/an, trafic estimé par le marketing)
+- [ ] Définir les rôles et responsabilités de chaque profil Data par brique (dev + maintenance)
+- [ ] Réaliser le schéma du System Design (→ `assets/`)
+- [ ] Mini-contrôle : aucun besoin métier laissé de côté, pas uniquement la partie ML/IA pure
+
+### Volet 3 — Timeline (`docs/03-timeline.md`)
+
+- [ ] Découper le projet en phases (POC → MVP → Run) avec leurs durées
+- [ ] Lister les tâches et livrables clés de chaque phase
+- [ ] Définir le taux de staffing de chaque profil par phase (0–100 %) et le justifier
+- [ ] Placer les instances Copil / Coproj régulières avec les experts métiers
+- [ ] Soigner le type de déploiement de la solution
+- [ ] Mini-contrôle : répartition équilibrée des tâches (nouvelles fonctionnalités, MLOps, pérennisation)
+
+### Volet 4 — Coûts & ROI (`docs/04-couts-roi.md` + `calculs/`)
+
+- [ ] Chiffrer les coûts RH par phase à partir de la timeline (jours × coût journalier par profil)
+- [ ] Chiffrer les coûts technos à partir du System Design (pricing Azure, pricing LLM)
+- [ ] Séparer coûts one-shot vs récurrents ; dans les récurrents, séparer Compute vs Storage
+- [ ] Intégrer la maintenance long-terme et la hausse du trafic
+- [ ] Prendre des hypothèses conservatrices (option : best case / worst case)
+- [ ] Calculer les gains cumulés (+14 % CA web, +4 % CA magasin sur 24 mois) vs coûts cumulés
+- [ ] Produire le graphique de rentabilité année après année (→ `assets/`)
+- [ ] Mini-contrôle : périmètre Data & IA uniquement (pas le dev de l'app mobile)
+
+### Volet 5 — RGPD (`docs/05-rgpd.md`)
+
+- [ ] Rappeler les grands principes du RGPD et les traduire en risques concrets du projet
+- [ ] Recenser toutes les données personnelles traitées (photos, compte, préférences — pas que l'image)
+- [ ] Situer dans le System Design où implémenter l'anonymisation
+- [ ] Garantir que les données utilisateurs ne servent pas à entraîner des LLMs (exigence du DPO)
+- [ ] Proposer une alternative aux APIs publiques si utilisées
+- [ ] Couvrir : désinscription, modification/suppression, durée de conservation, purge automatique
+- [ ] Mini-contrôle : chaque risque identifié a une solution en face
+
+### Volet 6 — Assemblage du .pptx + soutenance (`livrables/`)
+
+- [ ] Monter la présentation dans l'ordre des 6 volets attendus
+- [ ] Vérifier le timing : 5 min contexte + POC, 9 min System Design/timeline/économie, 1 min RGPD
+- [ ] Préparer les réponses aux objections probables (COMEX exigeant, CDO technique, DPO vigilant)
+- [ ] Compléter la fiche d'autoévaluation
+- [ ] Répéter la présentation (cible 15 min ± 5)
+- [ ] Nommer et zipper les livrables selon la convention demandée
+
+## 4. Deux règles de qualité qu'on s'impose
+
+- **Chaque chiffre est traçable** : tout ce qui apparaît dans une slide (durée, coût,
+  gain) doit avoir sa justification écrite dans `docs/` ou son calcul dans `calculs/`.
+  C'est exactement ce que l'évaluateur va tester.
+- **Chaque volet se termine par un mini-contrôle** : relire les points de vigilance de
+  la consigne correspondante (POC infini, critère de succès métier, coûts
+  conservateurs…) avant de passer au suivant.
+
+## 5. Calage avec le parcours OpenClassrooms
+
+Les 3 parties de la mission alternent avec 3 cours. Si le rythme du parcours est suivi :
+
+- **Volet 1** (cadrage POC) → après le cours « Appréhendez les enjeux de l'apprentissage supervisé » ;
+- **Volets 2 à 4** (System Design, timeline, coûts) → ensuite ;
+- **Volet 5** (RGPD) → après le cours « Initiez-vous à la gouvernance des données ».
+
+Les **sessions de mentorat** servent de jalons de validation — comme les revues
+d'Alicia dans le scénario.

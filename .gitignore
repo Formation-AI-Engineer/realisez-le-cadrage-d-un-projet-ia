@@ -1,0 +1,15 @@
+# Documents sources (cours et ressources) — non versionnés
+*.pdf
+*.pptx
+!livrables/*.pptx
+
+# Fichiers Windows/WSL
+*Zone.Identifier
+
+# Python
+__pycache__/
+venv/
+.venv/
+
+# Divers
+.DS_Store
