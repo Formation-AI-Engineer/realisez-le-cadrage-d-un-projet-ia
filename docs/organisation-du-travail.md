@@ -20,7 +20,7 @@ Projet9/
 ├── docs/                        # documents de travail (le fond)
 │   ├── comprehension-projet.md  # ✅ fait
 │   ├── organisation-du-travail.md
-│   ├── 01-cadrage-poc.md
+│   ├── 01-cadrage-poc.md        # ✅ fait
 │   ├── 02-system-design.md
 │   ├── 03-timeline.md
 │   ├── 04-couts-roi.md
@@ -45,13 +45,13 @@ Chaque étape alimente la suivante, donc l'ordre n'est pas négociable :
 
 ### Volet 1 — Cadrage du POC (`docs/01-cadrage-poc.md`)
 
-- [ ] Délimiter le périmètre du POC (fonctionnalité cœur uniquement, catégories de produits retenues à partir des chiffres du CA)
-- [ ] Identifier des datasets publics proches du besoin (type DeepFashion, etc.)
-- [ ] Formaliser 1 à 2 approches ML/IA : algorithme, données d'entrée, métrique d'évaluation, cible
-- [ ] Peser le pour et le contre de chaque approche (dont LLMs multimodaux)
-- [ ] Définir un critère de succès qui fait sens **métier**
-- [ ] Estimer la durée du POC et les profils nécessaires (techniques **et** métier)
-- [ ] Mini-contrôle : pas de « POC infini », périmètre réduit, durée rassurante pour le COMEX
+- [x] Délimiter le périmètre du POC (fonctionnalité cœur uniquement, catégories de produits retenues à partir des chiffres du CA)
+- [x] Identifier des datasets publics proches du besoin (type DeepFashion, etc.)
+- [x] Formaliser 1 à 2 approches ML/IA : algorithme, données d'entrée, métrique d'évaluation, cible
+- [x] Peser le pour et le contre de chaque approche (dont LLMs multimodaux)
+- [x] Définir un critère de succès qui fait sens **métier** (+ vérité terrain annotée qui le rend mesurable)
+- [x] Estimer la durée du POC et les profils nécessaires (techniques **et** métier)
+- [x] Mini-contrôle : pas de « POC infini », périmètre réduit, durée rassurante pour le COMEX
 
 ### Volet 2 — System Design (`docs/02-system-design.md`)
 

@@ -1,8 +1,8 @@
 # Compréhension du Projet 9 — Cadrage d'un projet IA (Fashion-Insta)
 
 > Projet 9 du parcours AI Engineer OpenClassrooms : « Réalisez le cadrage d'un projet IA » (45 h).
-> **Il ne s'agit pas de coder**, mais de produire un **document de cadrage complet au format .pptx**
-> présenté en soutenance (15 min, l'évaluateur jouant le rôle d'Alicia, VP Product).
+
+> **Objectif :** produire un **document de cadrage complet au format .pptx**.
 
 ---
 
@@ -58,6 +58,12 @@ de changer la couleur ou le style du vêtement recommandé.
 - **+4 % de CA magasin** sur 24 mois (effet publicité) → ~208 k€
 - Soit environ **936 k€ de gains cumulés sur 2 ans**
 - Cible : **400 000 utilisateurs/an** à terme, dont quelques dizaines de milliers très actifs
+
+> ⚠️ Seuls les pourcentages viennent du Marketing. Les montants en € sont **notre calcul** :
+> 5,2 M€ × 14 % = 728 k€ et 5,2 M€ × 4 % = 208 k€, en interprétant « +X % sur 24 mois »
+> comme un gain total sur la période (lecture conservatrice). Une lecture « +X % de CA
+> annuel durable » donnerait presque le double sur 2 ans. Hypothèse à affiner au volet 4
+> (modèle de montée en charge progressive).
 
 ### Données disponibles
 

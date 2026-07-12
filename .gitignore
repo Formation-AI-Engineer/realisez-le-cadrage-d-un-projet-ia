@@ -11,5 +11,8 @@ __pycache__/
 venv/
 .venv/
 
+# IDE
+.idea/
+
 # Divers
 .DS_Store
