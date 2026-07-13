@@ -21,8 +21,8 @@ Projet9/
 │   ├── comprehension-projet.md  # ✅ fait
 │   ├── organisation-du-travail.md
 │   ├── 01-cadrage-poc.md        # ✅ fait
-│   ├── 02-system-design.md
-│   ├── 03-timeline.md
+│   ├── 02-system-design.md      # ✅ fait (validé — reste le visuel du schéma pour la slide)
+│   ├── 03-timeline.md           # 🔄 rédigé, à valider
 │   ├── 04-couts-roi.md
 │   └── 05-rgpd.md
 ├── calculs/                     # hypothèses chiffrées : staffing, coûts Azure/LLM, ROI
@@ -55,23 +55,23 @@ Chaque étape alimente la suivante, donc l'ordre n'est pas négociable :
 
 ### Volet 2 — System Design (`docs/02-system-design.md`)
 
-- [ ] Lister toutes les briques techniques end-to-end (de la photo utilisateur à la donnée brute)
-- [ ] Décrire sommairement chaque brique et ses interactions
-- [ ] Associer un service **Azure** à chaque brique
-- [ ] Traiter le besoin d'affichage du vêtement sur la photo (modèles génératifs type Stable Diffusion)
-- [ ] Intégrer la scalabilité (400k utilisateurs/an, trafic estimé par le marketing)
-- [ ] Définir les rôles et responsabilités de chaque profil Data par brique (dev + maintenance)
-- [ ] Réaliser le schéma du System Design (→ `assets/`)
-- [ ] Mini-contrôle : aucun besoin métier laissé de côté, pas uniquement la partie ML/IA pure
+- [x] Lister toutes les briques techniques end-to-end (de la photo utilisateur à la donnée brute)
+- [x] Décrire sommairement chaque brique et ses interactions
+- [x] Associer un service **Azure** à chaque brique
+- [x] Traiter le besoin d'affichage du vêtement sur la photo (modèles génératifs type Stable Diffusion)
+- [x] Intégrer la scalabilité (400k utilisateurs/an, trafic estimé par le marketing)
+- [x] Définir les rôles et responsabilités de chaque profil Data par brique (dev + maintenance)
+- [ ] Réaliser le schéma du System Design (→ `assets/`) — version mermaid de travail dans le doc, visuel slide à produire
+- [x] Mini-contrôle : aucun besoin métier laissé de côté, pas uniquement la partie ML/IA pure
 
 ### Volet 3 — Timeline (`docs/03-timeline.md`)
 
-- [ ] Découper le projet en phases (POC → MVP → Run) avec leurs durées
-- [ ] Lister les tâches et livrables clés de chaque phase
-- [ ] Définir le taux de staffing de chaque profil par phase (0–100 %) et le justifier
-- [ ] Placer les instances Copil / Coproj régulières avec les experts métiers
-- [ ] Soigner le type de déploiement de la solution
-- [ ] Mini-contrôle : répartition équilibrée des tâches (nouvelles fonctionnalités, MLOps, pérennisation)
+- [x] Découper le projet en phases (POC → MVP → Run) avec leurs durées
+- [x] Lister les tâches et livrables clés de chaque phase
+- [x] Définir le taux de staffing de chaque profil par phase (0–100 %) et le justifier
+- [x] Placer les instances Copil / Coproj régulières avec les experts métiers
+- [x] Soigner le type de déploiement de la solution (blue-green modèles, canary app, feature flags)
+- [x] Mini-contrôle : répartition équilibrée des tâches (nouvelles fonctionnalités, MLOps, pérennisation)
 
 ### Volet 4 — Coûts & ROI (`docs/04-couts-roi.md` + `calculs/`)
 
