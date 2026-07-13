@@ -22,9 +22,9 @@ Projet9/
 │   ├── organisation-du-travail.md
 │   ├── 01-cadrage-poc.md        # ✅ fait
 │   ├── 02-system-design.md      # ✅ fait (validé — reste le visuel du schéma pour la slide)
-│   ├── 03-timeline.md           # 🔄 rédigé, à valider
-│   ├── 04-couts-roi.md
-│   └── 05-rgpd.md
+│   ├── 03-timeline.md           # ✅ fait (validé)
+│   ├── 04-couts-roi.md          # ✅ fait (validé)
+│   └── 05-rgpd.md               # 🔄 rédigé, à valider
 ├── calculs/                     # hypothèses chiffrées : staffing, coûts Azure/LLM, ROI
 ├── assets/                      # schéma System Design, graphique ROI, icônes
 └── livrables/                   # le .pptx final
@@ -75,24 +75,24 @@ Chaque étape alimente la suivante, donc l'ordre n'est pas négociable :
 
 ### Volet 4 — Coûts & ROI (`docs/04-couts-roi.md` + `calculs/`)
 
-- [ ] Chiffrer les coûts RH par phase à partir de la timeline (jours × coût journalier par profil)
-- [ ] Chiffrer les coûts technos à partir du System Design (pricing Azure, pricing LLM)
-- [ ] Séparer coûts one-shot vs récurrents ; dans les récurrents, séparer Compute vs Storage
-- [ ] Intégrer la maintenance long-terme et la hausse du trafic
-- [ ] Prendre des hypothèses conservatrices (option : best case / worst case)
-- [ ] Calculer les gains cumulés (+14 % CA web, +4 % CA magasin sur 24 mois) vs coûts cumulés
-- [ ] Produire le graphique de rentabilité année après année (→ `assets/`)
-- [ ] Mini-contrôle : périmètre Data & IA uniquement (pas le dev de l'app mobile)
+- [x] Chiffrer les coûts RH par phase à partir de la timeline (jours × coût journalier par profil)
+- [x] Chiffrer les coûts technos à partir du System Design (pricing Azure — `calculs/couts-technos-prod.md`)
+- [x] Séparer coûts one-shot vs récurrents ; dans les récurrents, séparer Compute vs Storage
+- [x] Intégrer la maintenance long-terme et la hausse du trafic
+- [x] Prendre des hypothèses conservatrices (option : best case / worst case)
+- [x] Calculer les gains cumulés (+14 % CA web, +4 % CA magasin sur 24 mois) vs coûts cumulés (`calculs/roi_model.py`)
+- [x] Produire le graphique de rentabilité année après année (→ `assets/graphique-rentabilite.png`)
+- [x] Mini-contrôle : périmètre Data & IA uniquement (pas le dev de l'app mobile)
 
 ### Volet 5 — RGPD (`docs/05-rgpd.md`)
 
-- [ ] Rappeler les grands principes du RGPD et les traduire en risques concrets du projet
-- [ ] Recenser toutes les données personnelles traitées (photos, compte, préférences — pas que l'image)
-- [ ] Situer dans le System Design où implémenter l'anonymisation
-- [ ] Garantir que les données utilisateurs ne servent pas à entraîner des LLMs (exigence du DPO)
-- [ ] Proposer une alternative aux APIs publiques si utilisées
-- [ ] Couvrir : désinscription, modification/suppression, durée de conservation, purge automatique
-- [ ] Mini-contrôle : chaque risque identifié a une solution en face
+- [x] Rappeler les grands principes du RGPD et les traduire en risques concrets du projet
+- [x] Recenser toutes les données personnelles traitées (photos, compte, préférences — pas que l'image)
+- [x] Situer dans le System Design où implémenter l'anonymisation (floutage + EXIF à l'ingestion, §3.2 du volet 2)
+- [x] Garantir que les données utilisateurs ne servent pas à entraîner des LLMs (inférence seule, traçabilité)
+- [x] Proposer une alternative aux APIs publiques (auto-hébergement ; cadre Azure OpenAI si option B)
+- [x] Couvrir : désinscription, modification/suppression, durée de conservation, purge automatique
+- [x] Mini-contrôle : chaque risque identifié a une solution en face
 
 ### Volet 6 — Assemblage du .pptx + soutenance (`livrables/`)
 
