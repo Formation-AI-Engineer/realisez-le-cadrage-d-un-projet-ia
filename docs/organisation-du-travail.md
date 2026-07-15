@@ -24,7 +24,8 @@ Projet9/
 │   ├── 02-system-design.md      # ✅ fait (validé — reste le visuel du schéma pour la slide)
 │   ├── 03-timeline.md           # ✅ fait (validé)
 │   ├── 04-couts-roi.md          # ✅ fait (validé)
-│   └── 05-rgpd.md               # 🔄 rédigé, à valider
+│   ├── 05-rgpd.md               # ✅ fait (validé)
+│   └── 06-soutenance.md         # 🔄 déroulé minuté + objections + checklist dépôt
 ├── calculs/                     # hypothèses chiffrées : staffing, coûts Azure/LLM, ROI
 ├── assets/                      # schéma System Design, graphique ROI, icônes
 └── livrables/                   # le .pptx final
@@ -61,7 +62,7 @@ Chaque étape alimente la suivante, donc l'ordre n'est pas négociable :
 - [x] Traiter le besoin d'affichage du vêtement sur la photo (modèles génératifs type Stable Diffusion)
 - [x] Intégrer la scalabilité (400k utilisateurs/an, trafic estimé par le marketing)
 - [x] Définir les rôles et responsabilités de chaque profil Data par brique (dev + maintenance)
-- [ ] Réaliser le schéma du System Design (→ `assets/`) — version mermaid de travail dans le doc, visuel slide à produire
+- [x] Réaliser le schéma du System Design (→ `assets/system-design.png`, généré par `assets/system_design.py`)
 - [x] Mini-contrôle : aucun besoin métier laissé de côté, pas uniquement la partie ML/IA pure
 
 ### Volet 3 — Timeline (`docs/03-timeline.md`)
@@ -96,12 +97,12 @@ Chaque étape alimente la suivante, donc l'ordre n'est pas négociable :
 
 ### Volet 6 — Assemblage du .pptx + soutenance (`livrables/`)
 
-- [ ] Monter la présentation dans l'ordre des 6 volets attendus
-- [ ] Vérifier le timing : 5 min contexte + POC, 9 min System Design/timeline/économie, 1 min RGPD
-- [ ] Préparer les réponses aux objections probables (COMEX exigeant, CDO technique, DPO vigilant)
-- [ ] Compléter la fiche d'autoévaluation
+- [x] Monter la présentation dans l'ordre des 6 volets attendus (`livrables/build_support.py` → 17 slides, template P7/P8)
+- [x] Vérifier le timing : 5 min contexte + POC, 9 min System Design/timeline/économie, 1 min RGPD (déroulé minuté dans `06-soutenance.md`, notes par slide)
+- [x] Préparer les réponses aux objections probables (`06-soutenance.md` §2 : COMEX, CDO, DPO)
+- [ ] Compléter la fiche d'autoévaluation (manuel)
 - [ ] Répéter la présentation (cible 15 min ± 5)
-- [ ] Nommer et zipper les livrables selon la convention demandée
+- [ ] Nommer et zipper les livrables selon la convention (commande prête dans `06-soutenance.md` §3 — vérifier le mois `mmaaaa`)
 
 ## 4. Deux règles de qualité qu'on s'impose
 
