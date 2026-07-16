@@ -109,7 +109,7 @@ text(s, 0.80, 1.90, 11.7, 2.20,
 text(s, 0.80, 4.40, 11.0, 0.60,
      [[("Fashion-Insta — cadrage du projet d'application mobile de recommandation", 24, False, WHITE)]])
 text(s, 0.80, 5.00, 11.5, 0.40,
-     [[("POC  •  System Design  •  Timeline  •  Coûts & ROI  •  Données personnelles", 16, False, AMBER)]])
+     [[("POC  •  Architecture  •  Timeline  •  Coûts & ROI  •  Données personnelles", 16, False, AMBER)]])
 text(s, 0.80, 6.00, 11.0, 1.00,
      [[("Lamine CAMARA", 14, False, WHITE)], [("Soutenance — 2026", 14, False, WHITE)]])
 notes(s, "30 s — Qui je suis, l'objet : obtenir le feu vert du COMEX pour un POC IA.")
@@ -176,7 +176,7 @@ text(s, 7.70, 2.80, 4.7, 1.0,
 bullets(s, 7.70, 3.70, 4.6, 2.9, [
     "Sans elle, aucune autre fonctionnalité n'a de sens.",
     "C'est cette brique, et elle seule, que le POC doit dérisquer.",
-    "Le reste (essayage, préférences…) suit dans le System Design et la timeline.",
+    "Le reste (essayage, préférences…) suit dans l'architecture cible et la timeline.",
 ], size=13.5, space_after=7)
 
 # ============================================================ 5. POC PÉRIMÈTRE
