@@ -12,7 +12,7 @@
 | Bloc | Slides | Temps cible |
 |---|---|---|
 | Contexte + cadrage du POC | 1–8 | ~5,5 min |
-| System Design + timeline + économie | 9–14 | ~8 min |
+| Architecture + timeline + économie | 9–14 | ~8 min |
 | Données personnelles | 15–16 | ~1 min |
 | Conclusion | 17 | ~0,5 min |
 
@@ -60,8 +60,8 @@ doit dérisquer.
 
 La question que le POC doit trancher tient en une phrase : peut-on, à partir de
 photos d'une personne, recommander des articles du catalogue jugés pertinents par
-les métiers ? Pour y répondre vite, le périmètre est taillé par nos propres
-chiffres : trois catégories phares — pantalons, chemises, vestes — qui concentrent
+les métiers ? Pour y répondre vite, le périmètre est défini par nos propres
+chiffres de vente : trois catégories phares — pantalons, chemises, vestes — qui concentrent
 61 % du chiffre d'affaires avec seulement 275 références sur 875. Tout le reste —
 essayage virtuel, préférences, compte, application mobile — est volontairement
 reporté. Périmètre fermé, durée fixe de six semaines, critère de décision fixé à
@@ -91,7 +91,7 @@ machine learning. Pour situer : un système aléatoire tournerait autour de 20 %
 En instrumentation technique : une précision au top 3 d'au moins 70 % et moins de
 trois secondes de réponse — la viabilité d'une app mobile.
 
-## Slide 8 — 6 semaines, ~27 k€ *(45 s)*
+## Slide 8 — Déroulé, équipe et coût du POC *(45 s)*
 
 Le déroulé : deux semaines pour centraliser les données catalogue et construire le
 référentiel métier annoté, deux semaines de construction des deux pipelines en
@@ -123,7 +123,7 @@ purement software — l'app, le tunnel d'achat — sont portées par l'équipe s
 ce que vous voyez ici est le périmètre Data et IA, hébergé intégralement en région
 Union européenne.
 
-## Slide 10 — Les choix structurants *(1 min)*
+## Slide 10 — Les choix d'architecture *(1 min)*
 
 Trois choix structurent cette architecture. Un : l'**auto-hébergement de tous les
 modèles** — aucune photo ne sort de notre infrastructure ; c'est à la fois la
@@ -133,7 +133,7 @@ lisse les pics, cache de rendus, autoscaling jusqu'à zéro la nuit. Trois : le
 dimensionnement est fait pour environ 1,6 million de sessions par an, calculé au
 pic et non à la moyenne. Côté responsabilités : les Data Engineers portent la
 donnée, les Data Scientists les modèles, le ML Ops la production, le Tech Lead la
-cohérence. Aucune brique sans responsable de run — c'est ce qui évite le prototype
+cohérence. Chaque brique a son responsable de run — c'est ce qui évite le prototype
 qui se dégrade en production.
 
 ## Slide 11 — Timeline POC → MVP → Run *(2 min)*
@@ -157,10 +157,10 @@ couper sans redéploiement si les coûts GPU dérapent.
 ## Slide 12 — Staffing & gouvernance *(1 min)*
 
 Le staffing est justifié taux par taux. Le Data Scientist principal est à 80 %,
-jamais à 100 % : un plan sans marge est un plan faux. Le ML Ops Engineer monte à
-90 % au MVP : c'est lui qui construit tout le socle de production. Et le troisième
-Data Scientist est volontairement à zéro : c'est notre marge de renfort, visible et
-sans recrutement, si un palier dérape. La gouvernance : un Coproj hebdomadaire, un
+jamais à 100 % : on garde de la marge pour les revues et les aléas. Le ML Ops
+Engineer monte à 90 % au MVP : c'est lui qui construit tout le socle de production.
+Et le troisième Data Scientist est volontairement à zéro : c'est un renfort
+mobilisable sans recrutement si un palier dérape. La gouvernance : un Coproj hebdomadaire, un
 Copil mensuel où le DPO siège systématiquement dès le MVP, et quatre jalons de
 décision — le go/no-go du POC, la bêta, le lancement public, la fin du palier 2.
 En coûts RH : 26 000 euros pour le POC, 163 000 pour le MVP, 244 000 pour la
