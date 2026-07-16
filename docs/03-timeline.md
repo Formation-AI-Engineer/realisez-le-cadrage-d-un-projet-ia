@@ -44,7 +44,7 @@ M0        M1,5      M2                    M7        M10           M13
 
 ### POC (M0 → M1,5) — détaillé au volet 1
 
-Centralisation 3 catégories, vérité terrain annotée, pipelines A et B, évaluation
+Centralisation 3 catégories, référentiel métier annoté, pipelines A et B, évaluation
 comparative, rapport go/no-go. **Livrable : rapport de POC + reco.**
 
 ### MVP (M2 → M7)

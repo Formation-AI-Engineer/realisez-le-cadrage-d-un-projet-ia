@@ -52,7 +52,7 @@ le métier ?
   collectera ses propres photos (opt-in).
 - **Critère de succès métier** : *≥ 7 recommandations sur 10 dans le top-3 jugées
   pertinentes par un panel métier* sur ~100 cas de test annotés avec les 5 styles
-  maison (vérité terrain construite en début de POC). Critères techniques :
+  maison (référentiel d'évaluation construit en début de POC). Critères techniques :
   Precision@3 ≥ 70 %, latence < 3 s, coût unitaire projeté à 400k utilisateurs.
 - **Coût : ≈ 26 400 € RH tout compris + < 1 000 € de cloud**, équipe mixte
   (2 DS, 1 DE, Tech Lead, expert métier, chef de projet — pas que des techniques).

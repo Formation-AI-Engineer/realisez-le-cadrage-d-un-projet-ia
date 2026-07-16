@@ -50,7 +50,7 @@ Chaque étape alimente la suivante, donc l'ordre n'est pas négociable :
 - [x] Identifier des datasets publics proches du besoin (type DeepFashion, etc.)
 - [x] Formaliser 1 à 2 approches ML/IA : algorithme, données d'entrée, métrique d'évaluation, cible
 - [x] Peser le pour et le contre de chaque approche (dont LLMs multimodaux)
-- [x] Définir un critère de succès qui fait sens **métier** (+ vérité terrain annotée qui le rend mesurable)
+- [x] Définir un critère de succès qui fait sens **métier** (+ référentiel d'évaluation annoté qui le rend mesurable)
 - [x] Estimer la durée du POC et les profils nécessaires (techniques **et** métier)
 - [x] Mini-contrôle : pas de « POC infini », périmètre réduit, durée rassurante pour le COMEX
 

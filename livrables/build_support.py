@@ -122,8 +122,8 @@ text(s, 0.70, 0.55, 12.0, 0.70, [[("Déroulé de la présentation", 32, True, NA
 rect(s, 0.70, 1.70, 1.20, 0.04, AMBER)
 agenda = [
     ("01", "Contexte & besoins métiers"),
-    ("02", "Cadrage du POC   ⟵ la décision demandée aujourd'hui"),
-    ("03", "System Design end-to-end (production)"),
+    ("02", "Cadrage du POC"),
+    ("03", "Architecture cible (production)"),
     ("04", "Timeline de livraison : POC → MVP → Run"),
     ("05", "Dimensionnement économique & ROI"),
     ("06", "Données personnelles — RGPD"),
@@ -175,12 +175,12 @@ text(s, 7.70, 2.80, 4.7, 1.0,
      [[("Recommander à partir de photos.", 20, True, NAVY)]])
 bullets(s, 7.70, 3.70, 4.6, 2.9, [
     "Sans elle, aucune autre fonctionnalité n'a de sens.",
-    "C'est elle — et elle seule — que le POC doit dérisquer.",
+    "C'est cette brique, et elle seule, que le POC doit dérisquer.",
     "Le reste (essayage, préférences…) suit dans le System Design et la timeline.",
 ], size=13.5, space_after=7)
 
 # ============================================================ 5. POC PÉRIMÈTRE
-s = content_slide("02  •  CADRAGE DU POC", "Un périmètre fermé, taillé par les chiffres",
+s = content_slide("02  •  CADRAGE DU POC", "Périmètre du POC",
                   "1 min — la question, le périmètre réduit par les données de CA, l'anti-POC-infini.")
 section_label(s, 0.90, 2.00, "La question à trancher")
 text(s, 0.90, 2.42, 6.2, 1.0,
@@ -203,7 +203,7 @@ stat_rows(s, 7.70, 2.85, [
     ("6 sem.", "durée fixe, critère binaire"),
 ], step=0.82)
 text(s, 7.70, 6.20, 4.7, 0.6,
-     [[("Anti « POC infini » : périmètre fermé, durée fixe, go/no-go décidé à l'avance.",
+     [[("Garde-fou contre le POC sans fin : périmètre fermé, durée fixe, go/no-go décidé à l'avance.",
         12, True, NAVY)]])
 
 # ============================================================ 6. POC APPROCHES
@@ -233,9 +233,9 @@ text(s, 0.90, 6.50, 11.7, 0.5,
         "coût unitaire, compatibilité RGPD.", 14, True, NAVY)]])
 
 # ============================================================ 7. POC SUCCÈS
-s = content_slide("02  •  CADRAGE DU POC", "Le succès se juge en langage métier",
-                  "1 min — vérité terrain annotée AVANT ; le COMEX peut juger sans connaître le ML.")
-section_label(s, 0.90, 2.05, "D'abord, une vérité terrain")
+s = content_slide("02  •  CADRAGE DU POC", "Le critère de succès",
+                  "1 min — référentiel d'évaluation annoté AVANT ; le COMEX peut juger sans connaître le ML.")
+section_label(s, 0.90, 2.05, "D'abord, un référentiel d'évaluation")
 bullets(s, 0.90, 2.50, 6.1, 1.7, [
     "Le panel métier annote ~100 cas de test avec les 5 styles maison (S1–S2).",
     "Base commune : la métrique technique et le jugement métier mesurent la même chose.",
@@ -254,32 +254,32 @@ stat_rows(s, 7.70, 2.85, [
 ], step=0.82)
 
 # ============================================================ 8. POC PLAN
-s = content_slide("02  •  CADRAGE DU POC", "6 semaines, ~27 k€, une réponse chiffrée",
+s = content_slide("02  •  CADRAGE DU POC", "Déroulé, équipe et coût du POC",
                   "1 min — insister : profils pas que techniques ; 27 k€ pour dérisquer 936 k€.")
 section_label(s, 0.90, 2.05, "Le déroulé")
 bullets(s, 0.90, 2.50, 6.1, 2.4, [
-    "S1–S2 : centralisation du catalogue (3 catégories) + vérité terrain annotée.",
+    "S1–S2 : centralisation du catalogue (3 catégories) + référentiel métier annoté.",
     "S2–S4 : pipelines A et B construits en parallèle.",
     "S5 : évaluation comparative, panel métier.",
     "S6 : rapport, projection des coûts, recommandation go/no-go.",
 ], size=14, space_after=6)
-section_label(s, 0.90, 5.05, "L'équipe — pas que des techniques")
+section_label(s, 0.90, 5.05, "L'équipe")
 bullets(s, 0.90, 5.50, 6.1, 1.4, [
     "2 Data Scientists, 1 Data Engineer, Tech Lead, expert métier (styliste), chef de projet IA.",
 ], size=14)
 rect(s, 7.40, 2.10, 5.20, 4.80, GREY)
-text(s, 7.70, 2.25, 4.8, 0.50, [[("Ce que ça coûte, ce que ça dérisque", 16, True, NAVY)]])
+text(s, 7.70, 2.25, 4.8, 0.50, [[("Le POC en chiffres", 16, True, NAVY)]])
 stat_rows(s, 7.70, 2.85, [
     ("27 k€", "coût complet du POC (RH + cloud)"),
     ("6 sem.", "réponse au COMEX à M1,5"),
-    ("936 k€", "le pari marketing dérisqué"),
+    ("936 k€", "gains estimés sur 24 mois — l'enjeu"),
     ("×35", "rapport entre l'enjeu et le coût du POC"),
 ], step=0.82)
 text(s, 7.70, 6.25, 4.7, 0.6,
      [[("La décision demandée aujourd'hui : lancer ce POC.", 13, True, NAVY)]])
 
 # ============================================================ 9. SYSTEM DESIGN SCHÉMA
-s = content_slide("03  •  SYSTEM DESIGN", "L'architecture cible, end-to-end",
+s = content_slide("03  •  ARCHITECTURE CIBLE", "L'architecture cible, end-to-end",
                   "2 min — lire la chaîne 1→7 ; briques software acquises ; tout auto-hébergé région UE.")
 s.shapes.add_picture("assets/system-design.png", Inches(2.44), Inches(1.82),
                      width=Inches(8.45))
@@ -288,7 +288,7 @@ text(s, 1.85, 6.85, 9.7, 0.30,
         11, False, INK)]], align=PP_ALIGN.CENTER)
 
 # ============================================================ 10. SD CHOIX
-s = content_slide("03  •  SYSTEM DESIGN", "Les choix qui structurent l'architecture",
+s = content_slide("03  •  ARCHITECTURE CIBLE", "Les choix d'architecture",
                   "1 min — auto-hébergement = RGPD + coûts ; génératif contenu ; scalabilité chiffrée.")
 bullets(s, 0.90, 2.20, 6.2, 4.4, [
     "Auto-hébergement de tous les modèles : aucune photo ne sort de l'infrastructure — réponse au DPO et coûts prévisibles.",
@@ -297,7 +297,7 @@ bullets(s, 0.90, 2.20, 6.2, 4.4, [
     "Scalabilité facile côté index : 875 références = index minuscule, la charge vient du trafic.",
 ], size=15, space_after=10)
 rect(s, 7.40, 2.10, 5.20, 4.80, GREY)
-text(s, 7.70, 2.25, 4.8, 0.50, [[("Qui porte quoi ?", 16, True, NAVY)]])
+text(s, 7.70, 2.25, 4.8, 0.50, [[("Les responsabilités", 16, True, NAVY)]])
 bullets(s, 7.70, 2.80, 4.6, 3.4, [
     "Data Engineers — la donnée (catalogue, pipelines, purge).",
     "Data Scientists — les modèles (reco, génération).",
@@ -305,10 +305,10 @@ bullets(s, 7.70, 2.80, 4.6, 3.4, [
     "Tech Lead — la cohérence d'ensemble.",
 ], size=13.5, space_after=8)
 text(s, 7.70, 6.10, 4.7, 0.6,
-     [[("Aucune brique sans responsable de run.", 13, True, NAVY)]])
+     [[("Chaque brique a son responsable en production.", 13, True, NAVY)]])
 
 # ============================================================ 11. TIMELINE
-s = content_slide("04  •  TIMELINE", "POC → MVP → Run : livrer par paliers",
+s = content_slide("04  •  TIMELINE", "Timeline : POC → MVP → Run",
                   "2 min — bêta sans essayage (photos réelles opt-in) ; lancement M10 = app complète.")
 phases = [
     (0.90, 1.05, "POC", "6 sem.", NAVY),
@@ -340,13 +340,13 @@ bullets(s, 0.90, 4.90, 11.7, 1.9, [
 ], size=14, space_after=7)
 
 # ============================================================ 12. STAFFING
-s = content_slide("04  •  TIMELINE", "Un staffing justifié, une gouvernance métier",
+s = content_slide("04  •  TIMELINE", "Staffing et gouvernance",
                   "1 min — pourquoi pas 100 % ; DS3 = marge visible ; DPO au Copil dès le MVP.")
-section_label(s, 0.90, 2.05, "Les taux qui se justifient")
+section_label(s, 0.90, 2.05, "Les choix de staffing")
 bullets(s, 0.90, 2.50, 6.1, 3.9, [
-    "DS n°1 à 80 %, jamais 100 % : un plan sans marge est un plan faux (revues, aléas).",
+    "DS n°1 à 80 %, jamais 100 % : on garde de la marge pour les revues et les aléas.",
     "ML Ops à 90 % au MVP : c'est lui qui construit tout le socle de production.",
-    "DS n°3 volontairement à 0 % : la marge de renfort, sans recrutement.",
+    "DS n°3 volontairement à 0 % : un renfort mobilisable sans recrutement.",
     "Experts métier à chaque phase : annotation, recette, comité feedback.",
 ], size=14, space_after=9)
 rect(s, 7.40, 2.10, 5.20, 4.80, GREY)
@@ -362,17 +362,17 @@ stat_rows(s, 7.70, 4.15, [
 ], step=0.82)
 
 # ============================================================ 13. COÛTS
-s = content_slide("05  •  COÛTS & ROI", "Des coûts récurrents pilotés par le Compute",
+s = content_slide("05  •  COÛTS & ROI", "La structure de coûts",
                   "1,5 min — one-shot vs récurrent ; Compute 92 % ; génératif 1/3, déjà contenu par le design.")
 bullets(s, 0.90, 2.20, 6.2, 4.4, [
     "Construire : ≈ 202 k€ one-shot (POC + MVP + cloud de développement).",
     "Faire tourner : ≈ 290 k€/an en croisière — 210 k€ RH de maintenance + 80 k€ de cloud à pleine charge.",
-    "Dans le cloud : le sujet est l'inférence, pas le stockage.",
+    "Côté cloud, l'essentiel du coût vient de l'inférence ; le stockage est marginal.",
     "Le génératif pèse ~1/3 du Compute → cache, file d'attente, feature flag (volet design).",
     "Hypothèses conservatrices : arrondis hauts, marge ×2 sur le GPU, montée en charge au prorata du trafic.",
 ], size=15, space_after=9)
 rect(s, 7.40, 2.10, 5.20, 4.80, GREY)
-text(s, 7.70, 2.25, 4.8, 0.50, [[("Le récurrent en 4 chiffres", 16, True, NAVY)]])
+text(s, 7.70, 2.25, 4.8, 0.50, [[("Les coûts récurrents", 16, True, NAVY)]])
 stat_rows(s, 7.70, 2.85, [
     ("92 %", "du cloud = Compute (Storage : 8 %)"),
     ("80 k€/an", "cloud à pleine charge (400 k users)"),
@@ -393,10 +393,10 @@ bullets(s, 10.10, 2.80, 2.4, 2.9, [
     "Worst case : ≈ M40 — rentable quand même.",
 ], size=13, space_after=8)
 text(s, 10.10, 5.35, 2.4, 1.4,
-     [[("Le vrai risque : décider tard. Le POC répond à M1,5.", 13, True, NAVY)]])
+     [[("Le POC donne la réponse dès M1,5, avant tout engagement lourd.", 13, True, NAVY)]])
 
 # ============================================================ 15. RGPD RISQUES
-s = content_slide("06  •  DONNÉES PERSONNELLES", "Des risques nommés, pas une conformité de façade",
+s = content_slide("06  •  DONNÉES PERSONNELLES", "RGPD : les risques",
                   "30 s — les 2 risques IA : entraînement (irréversible) et génération (nouvelles photos).")
 bullets(s, 0.90, 2.20, 6.2, 4.5, [
     "Photos personnelles à grande échelle : une fuite est le pire scénario du projet (sanction CNIL, confiance détruite).",
@@ -417,7 +417,7 @@ bullets(s, 7.70, 2.80, 4.6, 3.9, [
 ], size=13, space_after=6)
 
 # ============================================================ 16. RGPD SOLUTIONS
-s = content_slide("06  •  DONNÉES PERSONNELLES", "Privacy by design — dans l'architecture, pas à côté",
+s = content_slide("06  •  DONNÉES PERSONNELLES", "RGPD : les solutions",
                   "30 s — chaque solution pointe une brique du schéma ; l'architecture EST la garantie.")
 bullets(s, 0.90, 2.20, 6.2, 4.5, [
     "Floutage des visages + suppression des EXIF dès l'ingestion (brique 2 du schéma).",

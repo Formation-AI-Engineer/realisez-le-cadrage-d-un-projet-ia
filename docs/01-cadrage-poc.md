@@ -82,7 +82,7 @@ géométrique traduit la similarité visuelle et stylistique.
 |---|---|
 | Algorithme | CLIP / Fashion-CLIP (pré-entraîné, utilisable en zero-shot) + index vectoriel kNN |
 | Données d'entrée | Photos utilisateur (datasets publics) + images catalogue des 3 catégories |
-| Métrique technique | Precision@3 contre la **vérité terrain annotée** (voir section 5) |
+| Métrique technique | Precision@3 contre le **référentiel d'évaluation annoté** (voir section 5) |
 | Cible | Pas d'entraînement nécessaire en première itération ; fine-tuning possible ensuite |
 
 **Pour** : pas d'entraînement lourd (zero-shot), coût d'inférence faible et prévisible,
@@ -102,7 +102,7 @@ l'on croise ensuite avec les tags et descriptions du catalogue.
 |---|---|
 | Algorithme | LLM multimodal (ex. GPT-4o via Azure OpenAI) + matching sur les tags catalogue |
 | Données d'entrée | Photos utilisateur + tags/descriptions du catalogue |
-| Métrique technique | Precision@3 identique à l'approche A, même vérité terrain (comparaison à conditions égales) |
+| Métrique technique | Precision@3 identique à l'approche A, même référentiel d'évaluation (comparaison à conditions égales) |
 | Cible | Pas d'entraînement ; prompt engineering + schéma de sortie structuré |
 
 **Pour** : prototypage très rapide, compréhension sémantique riche du style,
@@ -127,13 +127,13 @@ implémentation favorite).
 
 ## 5. Critères de succès
 
-### Vérité terrain : l'annotation préalable du jeu de test
+### Référentiel d'évaluation : l'annotation préalable du jeu de test
 
 Les photos utilisateur simulées (datasets publics) **n'ont pas de tags de style
 Fashion-Insta** — sans annotation, aucune métrique n'est calculable. En début de POC,
 le panel métier annote donc les **~100 cas de test** avec les **5 styles maison**
 (Essentiel urbain, Casual chic, Professionnel moderne, Streetwear, Bohème féminin).
-Cette annotation constitue la **vérité terrain unique** utilisée à la fois par la
+Cette annotation constitue le **référentiel d'évaluation unique** utilisé à la fois par la
 métrique technique (concordance des styles) et par le jugement métier final — les deux
 critères mesurent la même chose, à deux niveaux de lecture.
 
@@ -162,14 +162,14 @@ Le jugement est fait par un panel de 2-3 experts métier (stylistes / acheteurs)
 
 | Semaines | Activités | Livrable |
 |---|---|---|
-| S1–S2 | Cadrage technique ; **centralisation des données catalogue** (3 catégories, plusieurs SI à croiser — le précédent de 3 j-h pour une simple extraction de chiffres justifie 2 semaines) ; récupération des datasets publics ; **constitution et annotation du jeu de test (~100 cas) par le panel métier** avec les 5 styles maison | Jeu de données consolidé + vérité terrain annotée |
+| S1–S2 | Cadrage technique ; **centralisation des données catalogue** (3 catégories, plusieurs SI à croiser — le précédent de 3 j-h pour une simple extraction de chiffres justifie 2 semaines) ; récupération des datasets publics ; **constitution et annotation du jeu de test (~100 cas) par le panel métier** avec les 5 styles maison | Jeu de données consolidé + référentiel métier annoté |
 | S2–S4 | Implémentation **en parallèle** : approche A (DS #1 — segmentation + embeddings + index kNN) et approche B (DS #2 — LLM multimodal + matching) | Pipelines A et B fonctionnels |
 | S5 | Évaluation comparative sur le jeu de test annoté, revue par le panel métier | Résultats chiffrés A vs B |
 | S6 | Analyse, projection des coûts à l'échelle, préparation de la restitution | Rapport de POC + reco go/no-go |
 
 6 semaines : assez court pour rassurer le COMEX, assez long pour expérimenter
 sérieusement deux solutions. L'annotation du jeu de test dès S1–S2 sécurise le chemin
-critique : les deux DS disposent de la vérité terrain avant la fin de leurs pipelines.
+critique : les deux DS disposent du jeu de référence avant la fin de leurs pipelines.
 
 ## 7. Équipe et charge (jours-hommes)
 
@@ -205,7 +205,7 @@ détaillées dans [`calculs/hypotheses-couts-cloud-poc.md`](../calculs/hypothese
 | Pertinence < critère de succès | No-go | C'est précisément le rôle du POC ; les 2 approches réduisent ce risque |
 | Datasets publics trop éloignés des vraies photos utilisateurs | Biais d'évaluation | Compléter par des photos prises en interne par des volontaires |
 | Licences DeepFashion recherche/non commerciale | Juridique | **Acté dès le cadrage** : usage strictement limité au POC interne ; le MVP collectera ses propres photos (bêta-testeurs volontaires, opt-in RGPD) — voir section 3 |
-| Indisponibilité du panel métier en S1–S2 pour l'annotation | Vérité terrain retardée → évaluation bloquée | Créneaux d'annotation réservés dès le kick-off ; annotation par lots (les DS peuvent démarrer avec les premiers lots) |
+| Indisponibilité du panel métier en S1–S2 pour l'annotation | Référentiel d'évaluation retardé → évaluation bloquée | Créneaux d'annotation réservés dès le kick-off ; annotation par lots (les DS peuvent démarrer avec les premiers lots) |
 
 ## 9. Mini-contrôle (points de vigilance de la consigne)
 
@@ -216,4 +216,4 @@ détaillées dans [`calculs/hypotheses-couts-cloud-poc.md`](../calculs/hypothese
 - [x] Les profils ne sont pas que techniques (expert métier + chef de projet, tous valorisés)
 - [x] Les chiffres d'Alicia servent à réduire le périmètre (3 catégories = 61 % du CA)
 - [x] Datasets publics identifiés pour simuler les comportements utilisateurs (licences vérifiées : POC interne uniquement)
-- [x] La métrique est calculable : vérité terrain créée par annotation du jeu de test (section 5)
+- [x] La métrique est calculable : référentiel d'évaluation créé par annotation du jeu de test (section 5)
