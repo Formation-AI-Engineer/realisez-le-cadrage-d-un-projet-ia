@@ -152,7 +152,9 @@ marques, tendances — et à M13, cent pour cent des besoins de l'atelier sont
 couverts. Côté déploiement : du blue-green sur les modèles avec bascule et retour
 arrière instantanés, un lancement canary sur l'app — cinq, vingt-cinq, puis cent
 pour cent du trafic — et un feature flag sur l'essayage : on peut le dégrader ou le
-couper sans redéploiement si les coûts GPU dérapent.
+couper sans redéploiement si les coûts GPU dérapent. Sous la frise, vous avez le
+taux de staffing de chaque profil, phase par phase, et nos instances de pilotage —
+je vous en donne la logique sur la slide suivante.
 
 ## Slide 12 — Staffing & gouvernance *(1 min)*
 
@@ -192,13 +194,16 @@ tard. Le POC répond à un mois et demi.
 
 ## Slide 15 — RGPD : les risques *(30 s)*
 
-Les données personnelles, maintenant — et pas seulement les photos : notre registre
-couvre aussi les rendus d'essayage, qui sont eux aussi des images de la personne,
-l'identité, les préférences, le feedback et les logs. Les risques sont nommés : une
-fuite de photos personnelles serait le pire scénario du projet ; les métadonnées
-EXIF embarquent la géolocalisation du domicile — une donnée inutile à la
-recommandation ; et la ligne rouge du DPO : des photos envoyées à une API publique,
-avec le risque qu'elles entraînent les modèles d'un tiers.
+Les données personnelles, maintenant. La slide part des grands principes du RGPD —
+licéité et consentement, minimisation, conservation limitée, droits des personnes,
+sécurité, transferts, privacy by design — et traduit chacun en risque concret pour
+ce projet. Et pas seulement sur les photos : notre registre couvre aussi les rendus
+d'essayage, qui sont eux aussi des images de la personne, l'identité, les
+préférences, le feedback et les logs. Trois risques dominent : une fuite de photos
+personnelles serait le pire scénario du projet ; les métadonnées EXIF embarquent la
+géolocalisation du domicile — une donnée inutile à la recommandation ; et la ligne
+rouge du DPO : des photos envoyées à une API publique, avec le risque qu'elles
+entraînent les modèles d'un tiers.
 
 ## Slide 16 — RGPD : les solutions *(30 s)*
 

@@ -318,10 +318,10 @@ phases = [
     (9.55, 2.90, "Croisière", "en continu", NAVY),
 ]
 for (x, w, lab, dur, col) in phases:
-    rect(s, x, 2.55, w, 0.85, col, rounded=True)
-    text(s, x + 0.08, 2.62, w - 0.16, 0.5,
+    rect(s, x, 2.00, w, 0.75, col, rounded=True)
+    text(s, x + 0.08, 2.06, w - 0.16, 0.45,
          [[(lab, 12 if w > 1.5 else 11, True, NAVY if col == AMBER else WHITE)]])
-    text(s, x + 0.08, 3.02, w - 0.16, 0.3,
+    text(s, x + 0.08, 2.41, w - 0.16, 0.3,
          [[(dur, 10, False, NAVY if col == AMBER else RGBColor(0xC7, 0xD2, 0xE4))]])
 jalons = [
     (2.05, "M1,5 — go/no-go POC"),
@@ -330,14 +330,42 @@ jalons = [
     (9.45, "M13 — 100 % des besoins couverts"),
 ]
 for i, (x, lab) in enumerate(jalons):
-    rect(s, x - 0.06, 3.55, 0.12, 0.12, AMBER)
-    text(s, x - 1.05, 3.75 + (i % 2) * 0.38, 2.4, 0.45, [[(lab, 10.5, True, NAVY)]],
+    rect(s, x - 0.06, 2.90, 0.12, 0.12, AMBER)
+    text(s, x - 1.05, 3.08 + (i % 2) * 0.30, 2.4, 0.40, [[(lab, 10, True, NAVY)]],
          align=PP_ALIGN.CENTER)
-bullets(s, 0.90, 4.90, 11.7, 1.9, [
-    "La bêta valide la reco sur de vraies photos (opt-in) — et règle la licence recherche des datasets publics du POC.",
-    "Le lancement public attend l'app complète (essayage inclus) : c'est lui qui déclenche l'horloge des gains sur 24 mois.",
-    "Déploiement : blue-green pour les modèles, canary 5 → 25 → 100 % pour l'app, feature flag sur l'essayage.",
-], size=14, space_after=7)
+# grille de staffing : % par profil et par phase (source : docs/03-timeline.md §3)
+section_label(s, 0.90, 3.85, "Staffing par profil (% du temps par phase)", w=6.4)
+staffing = [
+    ("Data Scientist #1", "80", "80", "60"),
+    ("Data Scientist #2", "50", "40", "40"),
+    ("Data Scientist #3 (renfort)", "0", "0", "0"),
+    ("Data Engineer #1", "50", "80", "40"),
+    ("Data Engineer #2", "0", "50", "20"),
+    ("Tech Lead Data", "20", "40", "20"),
+    ("ML Ops Engineer", "0", "90", "60"),
+    ("Expert métier (styliste)", "13", "15", "10"),
+    ("Chef de projet IA", "30", "50", "30"),
+]
+GREY_TXT = RGBColor(0x9C, 0xA3, 0xAF)
+col_x = [3.60, 4.55, 5.50]
+for cx, head in zip(col_x, ("POC", "MVP", "Run")):
+    text(s, cx, 4.28, 0.85, 0.28, [[(head, 10.5, True, NAVY)]], align=PP_ALIGN.CENTER)
+for i, (prof, *taux) in enumerate(staffing):
+    y = 4.58 + i * 0.255
+    text(s, 0.90, y, 2.75, 0.28, [[(prof, 10, False, INK)]])
+    for cx, v in zip(col_x, taux):
+        text(s, cx, y, 0.85, 0.28,
+             [[(v + " %", 10, v != "0", GREY_TXT if v == "0" else NAVY)]],
+             align=PP_ALIGN.CENTER)
+# instances de réunions & déploiement
+rect(s, 6.75, 3.85, 5.88, 3.05, GREY)
+text(s, 7.00, 3.97, 5.4, 0.40, [[("Instances & déploiement", 14, True, NAVY)]])
+bullets(s, 7.00, 4.42, 5.45, 2.4, [
+    "Coproj hebdomadaire (équipe + expert métier) ; Copil mensuel — DPO systématique dès le MVP.",
+    "4 jalons de décision : M1,5 · M7 · M10 · M13.",
+    "Bêta M7 sans essayage : la reco validée sur de vraies photos (opt-in) ; lancement public M10 = app complète, départ des gains 24 mois.",
+    "Déploiement : blue-green modèles · canary app 5 → 25 → 100 % · feature flag essayage.",
+], size=11, space_after=5)
 
 # ============================================================ 12. STAFFING
 s = content_slide("04  •  TIMELINE", "Staffing et gouvernance",
@@ -398,13 +426,26 @@ text(s, 10.10, 5.35, 2.4, 1.4,
 # ============================================================ 15. RGPD RISQUES
 s = content_slide("06  •  DONNÉES PERSONNELLES", "RGPD : les risques",
                   "30 s — les 2 risques IA : entraînement (irréversible) et génération (nouvelles photos).")
-bullets(s, 0.90, 2.20, 6.2, 4.5, [
-    "Photos personnelles à grande échelle : une fuite est le pire scénario du projet (sanction CNIL, confiance détruite).",
-    "Les EXIF embarquent la géolocalisation du domicile — donnée inutile à la reco.",
-    "APIs publiques : photos chez un tiers, risque d'entraînement de leurs modèles — la ligne rouge du DPO.",
-    "Conservation illimitée à 400 k comptes : non-conformité et facture stockage.",
-    "Les rendus d'essayage sont aussi des photos de la personne — même régime de protection.",
-], size=14.5, space_after=9)
+section_label(s, 0.90, 2.00, "Les grands principes du RGPD → les risques du projet", w=6.4)
+principes = [
+    ("Licéité & consentement",
+     "consentement flou à l'inscription : photos utilisées au-delà de la finalité annoncée."),
+    ("Finalité & minimisation",
+     "les EXIF embarquent la géolocalisation du domicile — donnée inutile à la reco."),
+    ("Conservation limitée",
+     "400 k comptes qui s'accumulent : non-conformité et facture stockage."),
+    ("Droits des personnes",
+     "droits non outillés : le délai légal de 30 jours est intenable à l'échelle."),
+    ("Sécurité & confidentialité",
+     "une fuite de photos personnelles : le pire scénario (sanction CNIL, confiance détruite)."),
+    ("Transferts & sous-traitants",
+     "photos vers une API publique, entraînement des modèles d'un tiers — la ligne rouge du DPO."),
+    ("Privacy by design",
+     "traiter le RGPD après le MVP = re-architecture coûteuse, lancement bloqué."),
+]
+text(s, 0.90, 2.45, 6.2, 4.4,
+     [[("▸  ", 12.5, True, AMBER), (p + " : ", 12.5, True, NAVY), (r, 12.5, False, INK)]
+      for (p, r) in principes], space_after=8)
 rect(s, 7.40, 2.10, 5.20, 4.80, GREY)
 text(s, 7.70, 2.25, 4.8, 0.50, [[("Le registre des données traitées", 16, True, NAVY)]])
 bullets(s, 7.70, 2.80, 4.6, 3.9, [
